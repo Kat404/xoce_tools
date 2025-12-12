@@ -20,8 +20,8 @@ Collection of my personal Rust tools. Designed to be **fast**, **lightweight** a
 
 Currently includes utilities for console data input:
 
-- `inputstr(mensaje: &str) -> String`: Requests a text string from the user.
-- `inputall<T>(mensaje: &str) -> T`: Requests and automatically converts any data type (integers, floats, booleans, etc.).
+- `inputstr(text: &str) -> String`: Requests a text string from the user.
+- `inputall<T>(text: &str) -> T`: Requests and automatically converts any data type (integers, floats, booleans, etc.).
 
 ## 🛠️ Mini Tutorial: How to use it in your projects
 
@@ -38,9 +38,11 @@ xoce_tools = { git = "https://github.com/Kat404/xoce_tools.git", branch = "maste
 ```
 
 **Option B: Using the library locally (on your same PC)**
+<small>The library must be in the same **mother directory** that you want to use it in</small>
+
 ```toml
 [dependencies]
-xoce_tools = { path = "/home/YOUR_USER/xoce_tools" }
+xoce_tools = { path = "../xoce_tools" }
 ```
 
 ### Step 2: Use it in your code (`main.rs`)
@@ -50,13 +52,17 @@ use xoce_tools::{inputstr, inputall};
 
 fn main() {
     // Text example
-    let nombre = inputstr("What is your name?");
-    println!("Hello, {}!", nombre);
+    let name = inputstr("What is your name?");
+    println!("Hello, {}!", name);
 
     // Numbers example (or any other type)
-    let edad: u32 = inputall("How old are you?");
-    println!("You are {} years old.", edad);
+    let age: u32 = inputall("How old are you?");
+    println!("You are {} years old.", age);
 }
 ```
+
+## 📜 License
+
+This Rust library has a total and completely free (un)license, for more information check more details about [Unlicense](https://choosealicense.com/licenses/unlicense/)
 
 ---

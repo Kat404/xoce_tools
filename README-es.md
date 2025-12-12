@@ -20,8 +20,8 @@ Colección de herramientas personales para Rust. Diseñadas para ser **rápidas*
 
 Actualmente incluye utilidades para entrada de datos en consola:
 
-- `inputstr(mensaje: &str) -> String`: Solicita una cadena de texto al usuario.
-- `inputall<T>(mensaje: &str) -> T`: Solicita y convierte automáticamente cualquier tipo de dato (enteros, flotantes, booleanos, etc.).
+- `inputstr(text: &str) -> String`: Solicita una cadena de texto al usuario.
+- `inputall<T>(text: &str) -> T`: Solicita y convierte automáticamente cualquier tipo de dato (enteros, flotantes, booleanos, etc.).
 
 ## 🛠️ Mini Tutorial: Cómo usarla en tus proyectos
 
@@ -37,10 +37,12 @@ Abre el archivo `Cargo.toml` de tu nuevo proyecto y agrega `xoce_tools` en la se
 xoce_tools = { git = "https://github.com/Kat404/xoce_tools.git", branch = "master" }
 ```
 
-**Opción B: Usando la librería localmente (en tu misma PC)**
+**Opción B: Usando la librería localmente (en tu misma PC)** <br>
+<small>La librería tiene que estar dentro de la **misma carpeta madre** que el proyecto en el que desees utilizarla</small>
+
 ```toml
 [dependencies]
-xoce_tools = { path = "/home/TU_USUARIO/xoce_tools" }
+xoce_tools = { path = "../xoce_tools" }
 ```
 
 ### Paso 2: Usarla en tu código (`main.rs`)
@@ -58,5 +60,9 @@ fn main() {
     println!("Tienes {} años.", edad);
 }
 ```
+
+## 📜 Licencia
+
+Esta librería de Rust cuenta con una (des)lincecia total y completamente libre, para más información consulta más detalles sobre [Unlicense](https://choosealicense.com/licenses/unlicense/)
 
 ---
